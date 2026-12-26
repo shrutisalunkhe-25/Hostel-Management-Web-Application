@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6fa;
+            color: #263849;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #1e293b;
+            position: fixed;
+            padding: 30px 20px;
+            color: white;
+            z-index: 1000;
+        }
+
+        .sidebar h2 {
+            font-size: 21px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 14px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #334155;
+            color: white;
+        }
+
+        /* Main Content */
+        .main {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        /* Topbar */
+        .topbar {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #e2e8f0;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            font-size: 22px;
+        }
+
+        .admin {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        /* Hamburger Button */
+        .menu-btn {
+            display: none;
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 9px 13px;
+            font-size: 23px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .section-title {
+            margin: 30px 0 18px;
+            font-size: 20px;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px #cbd5e1;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .icon {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 10px 14px;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 45px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* Mobile Responsive Design */
+        @media (max-width: 700px) {
+
+            .sidebar {
+                width: 250px;
+                height: 100vh;
+                position: fixed;
+                top: 0;
+                left: -260px;
+                padding: 30px 20px;
+                transition: left 0.3s ease;
+                overflow-y: auto;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 35px;
+            }
+
+            .sidebar a {
+                width: 100%;
+                text-align: left;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 15px;
+                width: 100%;
+            }
+
+            .topbar {
+                padding: 15px;
+                gap: 10px;
+            }
+
+            .topbar h2 {
+                font-size: 18px;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .admin {
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            /* Dark background when menu opens */
+            .overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.45);
+                z-index: 900;
+            }
+
+            .overlay.active {
+                display: block;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+
+        <h2>🏠 Hostel Admin</h2>
+
+        <a href="dashboard.html">🏡 Dashboard</a>
+        <a href="students">👨‍🎓 Students</a>
+        <a href="rooms">🛏 Rooms</a>
+        <a href="payments">💳 Payments</a>
+
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="topbar">
+
+            <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+            <h2>Admin Dashboard</h2>
+
+            <div class="admin">Administrator</div>
+
+        </div>
+
+        <div class="welcome">
+            <h1>Welcome, Admin! 👋</h1>
+            <p>Manage your hostel activities from one place.</p>
+        </div>
+
+        <!-- Management Sections -->
+        <h2 class="section-title">Management Modules</h2>
+
+        <div class="cards">
+
+            <!-- Student Management -->
+            <div class="card">
+
+                <div class="icon">👨‍🎓</div>
+
+                <h3>Student Management</h3>
+
+                <p>Register students and manage their personal and academic records.</p>
+
+                <div class="buttons">
+                    <a href="students" class="btn">View Students</a>
+                    <a href="add-student.html" class="btn btn-secondary">Add Student</a>
+                </div>
+
+            </div>
+
+            <!-- Room Management -->
+            <div class="card">
+
+                <div class="icon">🛏</div>
+
+                <h3>Room Management</h3>
+
+                <p>Manage hostel rooms, room types, capacity and room fees.</p>
+
+                <div class="buttons">
+                    <a href="rooms" class="btn">View Rooms</a>
+                    <a href="add-room.html" class="btn btn-secondary">Add Room</a>
+                </div>
+
+            </div>
+
+            <!-- Payment Management -->
+            <div class="card">
+
+                <div class="icon">💳</div>
+
+                <h3>Payment Management</h3>
+
+                <p>Manage student payments, paid amounts and remaining hostel fees.</p>
+
+                <div class="buttons">
+                    <a href="payments" class="btn">View Payments</a>
+                    <a href="add-payment.html" class="btn btn-secondary">Add Payment</a>
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer>
+            © 2026 Hostel Management System | Admin Panel
+        </footer>
+
+    </div>
+
+    <!-- JavaScript for Hamburger Menu -->
+    <script>
+
+        function toggleMenu() {
+
+            document.getElementById("sidebar").classList.toggle("active");
+
+            document.getElementById("overlay").classList.toggle("active");
+
+        }
+
+    </script>
+
+</body>
+</html>

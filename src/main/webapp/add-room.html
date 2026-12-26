@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Room - Hostel Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .header {
+            background: #1e293b;
+            color: white;
+            padding: 25px;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .header h1 {
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .header p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 15px #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            background: #1e293b;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #2563eb;
+        }
+
+        .links {
+            margin-top: 25px;
+        }
+
+        .links a {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 500px) {
+            .form-box {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>🛏 Add New Room</h1>
+            <p>Enter room information to register a new hostel room.</p>
+        </div>
+
+        <div class="form-box">
+
+            <form action="add-room" method="post">
+
+                <div class="form-group">
+                    <label>Room Number</label>
+                    <input type="number" name="room_no"
+                           min="1" placeholder="Enter room number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Hostel</label>
+                    <select name="hostel_id" required>
+                        <option value="1">Shree Girls Hostel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <select name="room_type" required>
+                        <option value="">Select Room Type</option>
+                        <option value="single">Single</option>
+                        <option value="double">Double</option>
+                        <option value="triple">Triple</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Room Capacity</label>
+                    <input type="number" name="capacity"
+                           min="1" placeholder="Enter room capacity" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Room Fees (₹)</label>
+                    <input type="number" name="fees"
+                           min="0" step="0.01" placeholder="Enter room fees" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    + Add Room
+                </button>
+
+            </form>
+
+            <div class="links">
+                <a href="dashboard.html">← Back to Dashboard</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

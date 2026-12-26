@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hostel Management System - Admin Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e293b, #36536b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .login-box {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .icon {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #263849;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        /* Password field */
+
+        .password-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .password-box input {
+            padding-right: 45px;
+            margin-bottom: 0;
+        }
+
+        .password-box button {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: auto;
+            padding: 5px;
+            background: transparent;
+            color: #263849;
+            border: none;
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+        .password-box button:hover {
+            background: transparent;
+        }
+
+        /* Login button */
+
+        .login-button {
+            width: 100%;
+            padding: 13px;
+            background: #263849;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .login-button:hover {
+            background: #36536b;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="icon">🏠</div>
+
+        <h2>Hostel Management</h2>
+
+        <p class="subtitle">Admin Login Portal</p>
+
+        <form action="login" method="post">
+
+            <label>Username</label>
+
+            <input type="text"
+                   name="username"
+                   placeholder="Enter your username"
+                   required>
+
+            <label>Password</label>
+
+            <div class="password-box">
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       required>
+
+                <button type="button"
+                        onclick="togglePassword()"
+                        id="eyeButton"
+                        aria-label="Show password">
+                    👁
+                </button>
+
+            </div>
+
+            <button type="submit" class="login-button">Login</button>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        // Show or hide password
+
+        function togglePassword() {
+
+            const password = document.getElementById("password");
+            const eyeButton = document.getElementById("eyeButton");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                eyeButton.textContent = "🙈";
+                eyeButton.setAttribute("aria-label", "Hide password");
+
+            } else {
+
+                password.type = "password";
+                eyeButton.textContent = "👁";
+                eyeButton.setAttribute("aria-label", "Show password");
+
+            }
+        }
+
+        // Invalid login popup
+
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("error") === "invalid") {
+
+            alert("Invalid username or password! Please try again.");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
