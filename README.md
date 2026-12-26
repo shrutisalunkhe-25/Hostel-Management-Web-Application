@@ -25,26 +25,6 @@ The application helps hostel administrators manage student records, room informa
 | Apache Tomcat 10 | Servlet container |
 | Maven | Project management and build |
 
-## Project Structure
-
-hostel-management-app/
-├── src/
-│   ├── main/
-│   │   ├── java/com/hostel/
-│   │   │   ├── config/
-│   │   │   ├── filter/
-│   │   │   └── servlet/
-│   │   └── webapp/
-│   │       ├── WEB-INF/
-│   │       ├── dashboard.html
-│   │       ├── index.html
-│   │       ├── add-student.html
-│   │       ├── add-room.html
-│   │       └── add-payment.html
-│   └── test/
-├── pom.xml
-└── .gitignore
-
 ## Database Configuration
 
 The application uses PostgreSQL.
