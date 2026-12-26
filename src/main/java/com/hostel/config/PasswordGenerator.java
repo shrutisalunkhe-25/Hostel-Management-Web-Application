@@ -5,7 +5,7 @@ import org.mindrot.jbcrypt.BCrypt; // This imports the BCrypt library, which hel
 public class PasswordGenerator {
     public static void main(String[] args)
     {
-        String password = "Shruti@123"; // We store the original pass into the string variable
+        String password = System.getenv("DB_PASSWORD"); // We store the original pass into the string variable
 
         String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt(12));
         
