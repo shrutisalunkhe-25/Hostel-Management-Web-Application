@@ -259,6 +259,10 @@
             .overlay.active {
                 display: block;
             }
+            /*this ensures Admin Management stays hidden when the admin is not the Main Admin.*/
+            #adminLink[hidden] {
+                display: none !important;
+            }
         }
 
     </style>
@@ -275,10 +279,12 @@
         <h2>🏠 Hostel Admin</h2>
 
         <a href="dashboard.html">🏡 Dashboard</a>
-        <a href="students">👨‍🎓 Students</a>
-        <a href="rooms">🛏 Rooms</a>
-        <a href="payments">💳 Payments</a>
 
+        <a href="students" id="studentLink" hidden>👨‍🎓 Students</a>
+        <a href="rooms" id="roomLink" hidden>🛏 Rooms</a>
+        <a href="payments" id="paymentLink" hidden>💳 Payments</a>
+        <a href="admin-management.html" id="adminLink" style="display: none;">⚙️ Admin Management</a>
+        
     </div>
 
     <!-- Main Content -->
@@ -290,7 +296,7 @@
 
             <h2>Admin Dashboard</h2>
 
-            <div class="admin">Administrator</div>
+            <div class="admin" id="adminName">Administrator</div>
 
         </div>
 
@@ -305,7 +311,7 @@
         <div class="cards">
 
             <!-- Student Management -->
-            <div class="card">
+            <div class="card" id="studentCard" hidden>
 
                 <div class="icon">👨‍🎓</div>
 
@@ -321,7 +327,7 @@
             </div>
 
             <!-- Room Management -->
-            <div class="card">
+            <div class="card" id="roomCard" hidden>
 
                 <div class="icon">🛏</div>
 
@@ -337,7 +343,7 @@
             </div>
 
             <!-- Payment Management -->
-            <div class="card">
+            <div class="card" id="paymentCard" hidden>
 
                 <div class="icon">💳</div>
 
@@ -363,13 +369,63 @@
     <!-- JavaScript for Hamburger Menu -->
     <script>
 
-        function toggleMenu() {
+    // Mobile menu
+    function toggleMenu() {
+        document.getElementById("sidebar").classList.toggle("active");
+        document.getElementById("overlay").classList.toggle("active");
+    }
 
-            document.getElementById("sidebar").classList.toggle("active");
+    // Load admin permissions
+    fetch("dashboard-permissions")
+        .then(response => {
 
-            document.getElementById("overlay").classList.toggle("active");
+            if (!response.ok) {
+                throw new Error("Permission loading failed");
+            }
 
-        }
+            return response.json();
+        })
+
+        .then(data => {
+
+            const permissions = data.permissions || [];
+
+            //Show admin management only to Main admin
+            if(data.isMainAdmin)
+            {
+                document.getElementById("adminLink").style.display = "block";
+            }
+            //This ensures normal admins cannot see the Admin Management link.
+
+            // Check Student permission
+            if (data.isMainAdmin || permissions.includes("students")) {
+                document.getElementById("studentLink").hidden = false;
+                document.getElementById("studentCard").hidden = false;
+            }
+
+            // Check Room permission
+            if (data.isMainAdmin || permissions.includes("rooms")) {
+                document.getElementById("roomLink").hidden = false;
+                document.getElementById("roomCard").hidden = false;
+            }
+
+            // Check Payment permission
+            if (data.isMainAdmin || permissions.includes("payments")) {
+                document.getElementById("paymentLink").hidden = false;
+                document.getElementById("paymentCard").hidden = false;
+            }
+
+            // Display admin role
+            document.getElementById("adminName").textContent =
+                data.isMainAdmin ? "Main Admin" : "Administrator";
+
+        })
+
+        .catch(error => {
+            console.error(error);
+            document.getElementById("adminName").textContent =
+                "Unable to load permissions";
+        });
 
     </script>
 

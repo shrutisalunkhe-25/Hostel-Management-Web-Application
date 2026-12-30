@@ -5,6 +5,8 @@ import java.io.PrintWriter; //used to send text or HTML response to the browser
 import java.sql.Connection; //establishes a connection to the PostegreSQL database 
 import java.sql.PreparedStatement; //executes SQL queries safely with parameters
 import java.sql.ResultSet; //Stroes the result returned an SQL SELELCT queary
+import java.util.HashSet;
+import java.util.Set;
 
 import com.hostel.config.DBConnection; // Import our main DBConnection class
 import org.mindrot.jbcrypt.BCrypt; // This imports the BCrypt library, which helps us securely store passwords
@@ -42,7 +44,7 @@ public class LoginServlet extends HttpServlet {
         }
 
         // This SQL query searches for the admin's password hash.
-        String sql = "SELECT password_hash FROM public.admin_user WHERE username = ?";
+        String sql = "SELECT admin_id, password_hash, is_main_admin FROM public.admin_user WHERE username = ?";
 
         try (Connection con = DBConnection.getConnection()) {
             //This condition checks that situation and raise an exception if the connection is unsuccessful 
@@ -64,8 +66,35 @@ public class LoginServlet extends HttpServlet {
                             //Session helps the application remember that an admin has logged in
                             // so they don't have to log in again on every page.
 
+                            int adminId = result.getInt("admin_id");
+                            Boolean isMainAdmin = result.getBoolean("is_main_admin");
+
+                            Set<String> permissions = new HashSet<>();
+
+                            if(!isMainAdmin)
+                            {
+                                String permissionSQL = "SELECT module_name FROM admin_module_permission " +
+                                                        "WHERE admin_id = ?";
+
+                                try(PreparedStatement ps = con.prepareStatement(permissionSQL))
+                                {
+                                    ps.setInt(1, adminId);
+
+                                    try(ResultSet rs = ps.executeQuery())
+                                    {
+                                        while(rs.next())
+                                        {
+                                            permissions.add(rs.getString("module_name"));
+                                        }
+                                    }
+                                }
+                            }
+
                             HttpSession session = request.getSession();
+                            session.setAttribute("adminId", adminId);
                             session.setAttribute("adminUsername", username);
+                            session.setAttribute("isMainAdmin", isMainAdmin);
+                            session.setAttribute("permissions", permissions);
 
                             response.sendRedirect("dashboard.html");
                             return;

@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Management - Hostel Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            min-height: 100vh;
+            padding: 35px 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .topbar {
+            background: #1e293b;
+            color: white;
+            padding: 22px 28px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            font-size: 25px;
+        }
+
+        .back-btn {
+            background: #ffffff;
+            color: #1e293b;
+            text-decoration: none;
+            padding: 10px 17px;
+            border-radius: 7px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: #dbeafe;
+        }
+
+        .form-card {
+            background: white;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-card h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #64748b;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .permission-section {
+            margin-top: 30px;
+        }
+
+        .permission-section h3 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .permission-section p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .permission-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .permission-option {
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            padding: 15px 12px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .permission-option:hover {
+            background: #eff6ff;
+            border-color: #2563eb;
+        }
+
+        .permission-option input {
+            width: 17px;
+            height: 17px;
+            accent-color: #2563eb;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 30px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 28px;
+            font-size: 14px;
+        }
+
+        /* Edit Admin Form */
+        #editAdminSection {
+            background: #ffffff;
+            padding: 30px;
+            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        #editAdminSection h3 {
+            color: #1e293b;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        #editAdminForm {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #editAdminForm input[type="text"] {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        #editAdminForm input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: #2563eb;
+            margin-right: 6px;
+        }
+
+        #editAdminForm button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        #editAdminForm button:hover {
+            background: #1d4ed8;
+        }
+
+        .permission-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .permission-section h4 {
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .permission-section label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .topbar {
+                padding: 18px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .form-card {
+                padding: 22px;
+            }
+
+            .permission-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="topbar">
+            <h2>⚙️ Admin Management</h2>
+
+            <a href="dashboard.html" class="back-btn">
+                ← Dashboard
+            </a>
+        </div>
+
+        <div class="form-card">
+
+            <h3>Create New Admin</h3>
+
+            <p class="description">
+                Create an administrator account and assign module access.
+            </p>
+
+            <form action="add-admin" method="POST">
+
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text"
+                           name="username"
+                           placeholder="Enter admin username"
+                           maxlength="20"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password"
+                           name="password"
+                           placeholder="Enter admin password"
+                           required>
+                </div>
+
+                <div class="permission-section">
+
+                    <h3>Assign Module Permissions</h3>
+
+                    <p>
+                        Select which modules this admin can access.
+                    </p>
+
+                    <div class="permission-list">
+
+                        <label class="permission-option">
+                            <input type="checkbox"
+                                   name="permissions"
+                                   value="students">
+                            Students
+                        </label>
+
+                        <label class="permission-option">
+                            <input type="checkbox"
+                                   name="permissions"
+                                   value="rooms">
+                            Rooms
+                        </label>
+
+                        <label class="permission-option">
+                            <input type="checkbox"
+                                   name="permissions"
+                                   value="payments">
+                            Payments
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    + Create Admin
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Existing Admin Accounts -->
+        <div class="form-card" style="margin-top: 25px;">
+
+            <h3>Existing Admin Accounts</h3>
+
+            <p class="description">
+                View and manage all secondary admin accounts.
+            </p>
+
+            <div id="adminList">
+                Loading admin accounts...
+            </div>
+
+            <!-- Edit Admin Form -->
+            <div id="editAdminSection" class="form-card"
+                style="display:none; margin-top:20px;">
+
+                <h3>Edit Admin Account</h3>
+
+                <form id="editAdminForm" action="update-admin" method="POST">
+
+                    <input type="hidden" id="editAdminId" name="adminId">
+
+                    <label>Username</label>
+                    <input type="text" id="editUsername"
+                        name="username" required maxlength="20">
+
+                    <br>
+
+                    <div class="permission-section">
+
+                <h4>Module Permissions</h4>
+
+                <label>
+                    <input type="checkbox" name="permissions" value="students">
+                        Students
+                </label>
+
+                <label>
+                    <input type="checkbox" name="permissions" value="rooms">
+                        Rooms
+                </label>
+
+                <label>
+                    <input type="checkbox" name="permissions" value="payments">
+                    Payments
+                </label>
+
+            </div>
+
+                    <button type="submit">Update Admin</button>
+
+                </form>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            © 2026 Hostel Management System | Admin Panel
+        </div>
+
+    </div>
+
+</body>
+
+<script>
+
+    // Load all secondary admin accounts
+    fetch("admins") //sends a request to AdminListServlet
+        .then(response => { //.then() executes after the request receives a response.
+            if (!response.ok) {
+                throw new Error("Unable to load admins");
+            }
+
+            return response.json();//converts the JSON response into a JavaScript object.
+        })
+
+        .then(data => {
+
+            const adminList = document.getElementById("adminList");
+
+            //data.admins.length -> counts the number of admins.
+            if (data.admins.length === 0) {
+                adminList.textContent = "No other admin accounts found.";
+                return;
+            }
+
+            adminList.innerHTML = "";
+            //This removes the previous content from the admin list.
+            //It prevents old admin information from remaining when the list is loaded again.
+
+            data.admins.forEach(admin => {
+
+                const card = document.createElement("div");
+
+                card.style.cssText =
+                    "border:1px solid #cbd5e1; padding:18px; " +
+                    "border-radius:9px; margin-bottom:15px;";
+
+                const name = document.createElement("h3");
+                name.textContent = admin.username;
+
+                const id = document.createElement("p");
+                id.textContent = "Admin ID: " + admin.adminId;
+
+                const permission = document.createElement("p");
+                permission.textContent =
+                    "Permissions: " +
+                    (admin.permissions.length
+                        ? admin.permissions.join(", ")
+                        : "No permissions assigned");
+
+                card.appendChild(name);
+                card.appendChild(id);
+                card.appendChild(permission);
+
+                // Create Edit button
+                const editButton = document.createElement("button");
+
+                editButton.textContent = "Edit";
+                editButton.type = "button";
+
+                editButton.style.cssText =
+                    "background:#2563eb; color:white; border:none; " +
+                    "padding:8px 15px; border-radius:5px; " +
+                    "cursor:pointer; margin-right:10px;";
+
+                editButton.onclick = function() {
+
+                    document.getElementById("editAdminSection").style.display = "block";
+
+                    document.getElementById("editAdminId").value = admin.adminId;
+
+                    document.getElementById("editUsername").value = admin.username;
+
+                    document.querySelectorAll(
+                        '#editAdminForm input[name="permissions"]'
+                    ).forEach(checkbox => {
+                        checkbox.checked = admin.permissions.includes(checkbox.value);
+                    });
+                };
+
+                card.appendChild(editButton);
+
+                // Create Delete button
+                const deleteForm = document.createElement("form");
+                deleteForm.method = "POST";
+                
+                deleteForm.onsubmit = function() {
+                    return confirm("Are you sure you want to delete this admin?");
+                };
+                deleteForm.action = "delete-admin";
+
+                const deleteInput = document.createElement("input");
+                deleteInput.type = "hidden";
+                deleteInput.name = "adminId";
+                deleteInput.value = admin.adminId;
+
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "submit";
+                deleteButton.textContent = "Delete";
+                deleteButton.style.cssText =
+                "background:#dc2626; color:white; border:none; " +
+                "padding:8px 15px; border-radius:5px; cursor:pointer;";
+
+                deleteForm.appendChild(deleteInput);
+                deleteForm.appendChild(deleteButton);
+
+                card.appendChild(deleteForm);
+
+                adminList.appendChild(card);
+            });
+        })
+
+        .catch(error => {
+            console.error(error);
+
+            document.getElementById("adminList").textContent =
+                "Unable to load admin accounts.";
+        });
+        </script>
+</html>
